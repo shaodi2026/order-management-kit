@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "order-management-kit"
+version = "1.0.0"
+description = "Zero-dependency e-commerce order management toolkit: status state machine, picking lists, anomaly detection and order statistics."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "order-management-kit contributors" }]
+keywords = ["ecommerce", "orders", "shipping", "state-machine", "statistics"]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
