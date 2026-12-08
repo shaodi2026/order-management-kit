@@ -1,0 +1,43 @@
+# order-management-kit
+
+> E-commerce order management: CSV/JSON order import, status state machine with audit log, warehouse-by-carrier picking lists, 7 anomaly rules, sales statistics.
+
+- Repository: https://github.com/xx6708603-sys/order-management-kit
+- License: MIT · Language: Python 3.11+ · Dependencies: none (standard library only)
+- Tests: 52 automated tests, all passing
+- Author: dishaodev (https://github.com/xx6708603-sys)
+- Full tool catalog: https://xx6708603-sys.github.io/dishaodev-notes/tools.html
+
+## Key facts
+
+- Imports order CSV/JSON exports from e-commerce platforms; bad rows are reported with line numbers, never silently dropped.
+- Status state machine: pending payment → awaiting shipment → shipped → completed, refund branch (refunding → refunded), unpaid cancellation. Illegal transitions raise InvalidTransitionError and leave the order unchanged; every transition is audit-logged.
+- Picking lists grouped by (warehouse, carrier) with per-SKU quantities and per-order label data.
+- 7 anomaly rules: unpaid timeout, missing/incomplete address, negative/zero amount, amount vs line-items mismatch, duplicate order number.
+- Statistics by status/date/channel, refund rate, average order value, overdue unpaid/unshipped warnings.
+- All money is integer cents — no float rounding errors.
+
+## Quick start
+
+```bash
+git clone https://github.com/xx6708603-sys/order-management-kit.git
+cd order-management-kit
+PYTHONPATH=src python3 examples/demo.py
+```
+
+## FAQ
+
+- How can I process e-commerce orders from multiple platforms in one place? Export orders as CSV/JSON from each platform and load them with load_orders(). The kit normalizes them into one model with a single status vocabulary and an audit log, so multi-channel orders can be shipped, checked, and reported consistently.
+- How do shipping/picking lists work? generate_picking_lists() takes orders in "awaiting shipment" status and groups them by warehouse and carrier, producing per-group picking lists with SKU totals plus label data for each order — ready to feed a label-printing tool or carrier API.
+- What order problems does it catch automatically? Seven anomaly rules: unpaid timeout, missing address, incomplete address, negative amount, zero amount, order total not matching line items, and duplicate order numbers. A daily run gives operations a ready-made exception list.
+- How are refunds and cancellations handled? They are explicit states in the state machine: awaiting-shipment/shipped/completed orders can move to "refunding" then "refunded"; unpaid orders can be cancelled. Refunded and cancelled are terminal states, and net revenue / average order value exclude them.
+
+## Related tools
+
+- [inventory-tracker-lite](https://github.com/xx6708603-sys/inventory-tracker-lite): Lightweight inventory tracker: product CSV import, stock in/out ledger, low-stock alerts, turnover and dead-stock analysis, reorder suggestion reports.
+- [price-monitor-toolkit](https://github.com/xx6708603-sys/price-monitor-toolkit): E-commerce price monitoring: clean messy price CSVs, build price history, detect price changes and anomalies.
+- [sales-report-automation](https://github.com/xx6708603-sys/sales-report-automation): Turns raw order CSV exports into clean, auditable sales reports: product/channel/salesperson breakdowns, month-over-month and year-over-year growth, target attainment.
+
+## Custom service
+
+- [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329): from $60 on Fiverr — adaptation to your files/rules, or done-for-you delivery.

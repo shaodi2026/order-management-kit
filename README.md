@@ -183,3 +183,21 @@ PYTHONPATH=src python3 -m unittest discover -s tests -v
 ## 许可证
 
 MIT，见 `LICENSE`。
+
+
+## FAQ
+### How can I process e-commerce orders from multiple platforms in one place?
+
+Export orders as CSV/JSON from each platform and load them with load_orders(). The kit normalizes them into one model with a single status vocabulary and an audit log, so multi-channel orders can be shipped, checked, and reported consistently.
+### How do shipping/picking lists work?
+
+generate_picking_lists() takes orders in "awaiting shipment" status and groups them by warehouse and carrier, producing per-group picking lists with SKU totals plus label data for each order — ready to feed a label-printing tool or carrier API.
+### What order problems does it catch automatically?
+
+Seven anomaly rules: unpaid timeout, missing address, incomplete address, negative amount, zero amount, order total not matching line items, and duplicate order numbers. A daily run gives operations a ready-made exception list.
+### How are refunds and cancellations handled?
+
+They are explicit states in the state machine: awaiting-shipment/shipped/completed orders can move to "refunding" then "refunded"; unpaid orders can be cancelled. Refunded and cancelled are terminal states, and net revenue / average order value exclude them.
+---
+
+*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329) (from $60). Related open-source tools: [inventory-tracker-lite](https://github.com/xx6708603-sys/inventory-tracker-lite), [price-monitor-toolkit](https://github.com/xx6708603-sys/price-monitor-toolkit), [sales-report-automation](https://github.com/xx6708603-sys/sales-report-automation).*
