@@ -1,5 +1,7 @@
 # order-management-kit
 
+[![Tests](https://github.com/xx6708603-sys/order-management-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/xx6708603-sys/order-management-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+
 零依赖的电商订单管理工具包（Python 3.11+，仅标准库）。覆盖中小电商日常订单处理全流程：CSV/JSON 订单导入、状态流转状态机、发货清单生成、异常订单标记、订单统计报表。
 
 ## 使用场景
