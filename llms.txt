@@ -2,11 +2,11 @@
 
 > E-commerce order management: CSV/JSON order import, status state machine with audit log, warehouse-by-carrier picking lists, 7 anomaly rules, sales statistics.
 
-- Repository: https://github.com/xx6708603-sys/order-management-kit
+- Repository: https://github.com/shaodi2026/order-management-kit
 - License: MIT · Language: Python 3.11+ · Dependencies: none (standard library only)
 - Tests: 52 automated tests, all passing
-- Author: dishaodev (https://github.com/xx6708603-sys)
-- Full tool catalog: https://xx6708603-sys.github.io/dishaodev-notes/tools.html
+- Author: dishaodev (https://github.com/shaodi2026)
+- Full tool catalog: https://shaodi2026.github.io/dishaodev-notes/tools.html
 
 ## Key facts
 
@@ -20,7 +20,7 @@
 ## Quick start
 
 ```bash
-git clone https://github.com/xx6708603-sys/order-management-kit.git
+git clone https://github.com/shaodi2026/order-management-kit.git
 cd order-management-kit
 PYTHONPATH=src python3 examples/demo.py
 ```
@@ -34,10 +34,10 @@ PYTHONPATH=src python3 examples/demo.py
 
 ## Related tools
 
-- [inventory-tracker-lite](https://github.com/xx6708603-sys/inventory-tracker-lite): Lightweight inventory tracker: product CSV import, stock in/out ledger, low-stock alerts, turnover and dead-stock analysis, reorder suggestion reports.
-- [price-monitor-toolkit](https://github.com/xx6708603-sys/price-monitor-toolkit): E-commerce price monitoring: clean messy price CSVs, build price history, detect price changes and anomalies.
-- [sales-report-automation](https://github.com/xx6708603-sys/sales-report-automation): Turns raw order CSV exports into clean, auditable sales reports: product/channel/salesperson breakdowns, month-over-month and year-over-year growth, target attainment.
+- [inventory-tracker-lite](https://github.com/shaodi2026/inventory-tracker-lite): Lightweight inventory tracker: product CSV import, stock in/out ledger, low-stock alerts, turnover and dead-stock analysis, reorder suggestion reports.
+- [price-monitor-toolkit](https://github.com/shaodi2026/price-monitor-toolkit): E-commerce price monitoring: clean messy price CSVs, build price history, detect price changes and anomalies.
+- [sales-report-automation](https://github.com/shaodi2026/sales-report-automation): Turns raw order CSV exports into clean, auditable sales reports: product/channel/salesperson breakdowns, month-over-month and year-over-year growth, target attainment.
 
 ## Custom service
 
-- [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329): from $60 on Fiverr — adaptation to your files/rules, or done-for-you delivery.
+- [AI Workflow Automation — n8n / Make, end to end](https://contra.com/dishaodev/work): from $60 on Fiverr — adaptation to your files/rules, or done-for-you delivery.

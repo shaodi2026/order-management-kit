@@ -1,6 +1,6 @@
 # order-management-kit
 
-[![Tests](https://github.com/xx6708603-sys/order-management-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/xx6708603-sys/order-management-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+[![Tests](https://github.com/shaodi2026/order-management-kit/actions/workflows/tests.yml/badge.svg)](https://github.com/shaodi2026/order-management-kit/actions/workflows/tests.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 
 零依赖的电商订单管理工具包（Python 3.11+，仅标准库）。覆盖中小电商日常订单处理全流程：CSV/JSON 订单导入、状态流转状态机、发货清单生成、异常订单标记、订单统计报表。
 
@@ -202,4 +202,4 @@ Seven anomaly rules: unpaid timeout, missing address, incomplete address, negati
 They are explicit states in the state machine: awaiting-shipment/shipped/completed orders can move to "refunding" then "refunded"; unpaid orders can be cancelled. Refunded and cancelled are terminal states, and net revenue / average order value exclude them.
 ---
 
-*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://www.fiverr.com/dishaodev/build-your-ai-workflow-automation-with-n8n-or-make-end-to-end-4329) (from $60). Related open-source tools: [inventory-tracker-lite](https://github.com/xx6708603-sys/inventory-tracker-lite), [price-monitor-toolkit](https://github.com/xx6708603-sys/price-monitor-toolkit), [sales-report-automation](https://github.com/xx6708603-sys/sales-report-automation).*
+*Need this adapted to your files and rules, or done for you? Custom service: [AI Workflow Automation — n8n / Make, end to end](https://contra.com/dishaodev/work) (from $60). Related open-source tools: [inventory-tracker-lite](https://github.com/shaodi2026/inventory-tracker-lite), [price-monitor-toolkit](https://github.com/shaodi2026/price-monitor-toolkit), [sales-report-automation](https://github.com/shaodi2026/sales-report-automation).*
